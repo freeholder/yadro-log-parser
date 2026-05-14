@@ -1,0 +1,7 @@
+.gocache/
+.gotmp/
+app.exe
+log-parser
+*.test
+coverage.out
+log/

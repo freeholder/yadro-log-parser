@@ -1,0 +1,10 @@
+.git
+.gocache
+.gotmp
+log
+postgres_data
+tmp
+*.exe
+*.test
+coverage.out
+log-parser

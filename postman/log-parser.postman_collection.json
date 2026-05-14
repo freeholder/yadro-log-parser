@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "Yadro Log Parser",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "log_id",
+      "value": "1"
+    },
+    {
+      "key": "node_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Parse directory",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"path\": \"data\"\n}"
+        },
+        "url": "{{base_url}}/api/v1/parse/"
+      }
+    },
+    {
+      "name": "Get topology",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/topology/{{log_id}}"
+      }
+    },
+    {
+      "name": "Get node",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/node/{{node_id}}"
+      }
+    },
+    {
+      "name": "Get node ports",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/port/{{node_id}}"
+      }
+    },
+    {
+      "name": "Get log meta",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/log/{{log_id}}"
+      }
+    }
+  ]
+}
